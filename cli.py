@@ -11,6 +11,8 @@ MENU = """
 ===== TASK MANAGER =====
 1. Add task
 2. View all tasks
+3. Mark task as done
+4. Delete task
 0. Exit"""
 
 
@@ -74,11 +76,38 @@ def handle_list(task_list):
     """Menu option 2: show every task."""
     show(task_list)
 
+def handle_done(task_list):
+    """Menu option 3: mark a task as Done by ID."""
+    try:
+        task = tasks.mark_done(task_list, ask_id())
+    except LookupError as err:
+        print(err)
+        return
+    storage.save_tasks(task_list)
+    print(f"Task #{task['id']} marked as done.")
+
+
+def handle_delete(task_list):
+    """Menu option 4: delete a task by ID after a y/n confirmation."""
+    task_id = ask_id()
+    if input("Delete this task? (y/n): ").strip().lower() != "y":
+        print("Cancelled.")
+        return
+    try:
+        tasks.delete_task(task_list, task_id)
+    except LookupError as err:
+        print(err)
+        return
+    storage.save_tasks(task_list)
+    print(f"Task #{task_id} deleted.")
+
 
 # Maps a menu choice to its handler function.
 ACTIONS = {
     "1": handle_add,
     "2": handle_list,
+    "3": handle_done,
+    "4": handle_delete,
 }
 
 
