@@ -33,3 +33,16 @@ def add_task(tasks, title, priority):
     }
     tasks.append(task)
     return task
+
+def mark_done(tasks, task_id):
+    """Set a task's status to Done."""
+    task = find_task(tasks, task_id)
+    task["status"] = "Done"
+    return task
+
+
+def delete_task(tasks, task_id):
+    """Remove a task from the list and return it."""
+    task = find_task(tasks, task_id)
+    tasks.remove(task)
+    return task
