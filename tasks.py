@@ -46,3 +46,26 @@ def delete_task(tasks, task_id):
     task = find_task(tasks, task_id)
     tasks.remove(task)
     return task
+
+def edit_task(tasks, task_id, title=None, priority=None):
+    """Change a task's title and/or priority. At least one must be given."""
+    if title is None and priority is None:
+        raise ValueError("Nothing to change.")
+    task = find_task(tasks, task_id)
+    if title is not None:
+        title = title.strip()
+        if not title:
+            raise ValueError("Title cannot be empty.")
+        task["title"] = title
+    if priority is not None:
+        if priority not in PRIORITIES:
+            raise ValueError("Priority must be Low, Medium or High.")
+        task["priority"] = priority
+    return task
+
+
+def filter_tasks(tasks, status=None):
+    """Return tasks with the given status ('Pending'/'Done'), or all if None."""
+    if status is None:
+        return list(tasks)
+    return [t for t in tasks if t["status"] == status]
